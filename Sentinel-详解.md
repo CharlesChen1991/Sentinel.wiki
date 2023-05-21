@@ -11,3 +11,13 @@
 <div  align="center">  
  <img src="https://github.com/CharlesChen1991/Sentinel/assets/25970916/9d5c4704-f399-4bef-9aa7-5bef4334667f" width = "600"  alt="图片名称" align=center />  
 </div>
+Sentinel 将 ProcessorSlot 作为 SPI 接口进行扩展（1.7.2 版本以前 SlotChainBuilder 作为 SPI），使得 Slot Chain 具备了扩展的能力。您可以自行加入自定义的 slot 并编排 slot 间的顺序，从而可以给 Sentinel 添加自定义的功能。
+<div  align="center">  
+ <img src="https://github.com/CharlesChen1991/Sentinel/assets/25970916/48048ed0-5af7-419a-a921-bfb438ae97af" width = "600"  alt="图片名称" align=center />  
+</div>
+这里我拿大家最耳熟能详的dubbo来举例逐码：
+<img width="966" alt="image" src="https://github.com/CharlesChen1991/Sentinel/assets/25970916/a16fdb5c-fc96-4c08-9191-8cd765bc8a86">
+一般来说，sentinel 会通过拦截器织入到我们工程中，这里我们重点看invoke的代码
+<img width="941" alt="image" src="https://github.com/CharlesChen1991/Sentinel/assets/25970916/f8fe4907-17d4-417b-8089-7cd123f206ab">
+可以看到，在dubbo中，具备interface 和 method 两种资源的划分
+
