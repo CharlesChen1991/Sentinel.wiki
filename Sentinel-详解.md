@@ -50,3 +50,11 @@ Sentinel 将 ProcessorSlot 作为 SPI 接口进行扩展（1.7.2 版本以前 Sl
 而至于具体要加载哪些类进行初始化，则是根据maven 依赖所添加的sentinel工程；会读取工程中metainf 信息进行类加载；比如说，假如依赖了transport 模块，那么以下类会被加载:
 <img width="1330" alt="image" src="https://github.com/CharlesChen1991/Sentinel/assets/25970916/6498318c-d0cd-4d42-9743-d80aa19d084d">
 
+***
+每次请求进入，最重要的信息为上下文以及处理链（如下）；上下文包括了入口节点信息（秒级/分钟级计数器），子节点列表等等；而处理链（slotchain）在第一次调用时会进行初始化
+<img width="1517" alt="image" src="https://github.com/CharlesChen1991/Sentinel/assets/25970916/343b7420-30ad-4642-9cc0-960a7628f94e">
+
+***
+默认的slotchain初始化链路如下，是一个链表：
+<img width="1484" alt="image" src="https://github.com/CharlesChen1991/Sentinel/assets/25970916/8d60d164-055d-4a83-8464-d33ff460ac8b">
+
