@@ -71,6 +71,6 @@ NodeSelectorSlot 负责收集资源的路径，并将这些资源的调用路径
 ***
 
 第二个为StatisticNode，他是最为基础的统计节点，包含秒级和分钟级两个滑动窗口结构。
-首先修改总量/Node级别/Entry级别的计数
+首先修改 资源/Node级别/Entry级别的计数
 <img width="1370" alt="image" src="https://github.com/CharlesChen1991/Sentinel/assets/25970916/77300d9f-35ee-4874-8be3-ced3f5946776">
 
