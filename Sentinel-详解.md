@@ -25,14 +25,28 @@ Sentinel 将 ProcessorSlot 作为 SPI 接口进行扩展（1.7.2 版本以前 Sl
 
 可以看到，在dubbo中，具备interface 和 method 两种资源的划分
 
-<img width="893" alt="image" src="https://github.com/CharlesChen1991/Sentinel/assets/25970916/6ae4b97c-d6b8-4b34-add8-96d562caf28d">
-
+***
 详细看到entry 方法；目前支撑到的资源分类有以下几种
 * COMMON
 * COMMON_WEB（web调用）
 * COMMON_RPC（rpc调用）
 * COMMON_API_GATEWAY（网关调用）
 * COMMON_DB_SQL（SQL调用）
+<img width="893" alt="image" src="https://github.com/CharlesChen1991/Sentinel/assets/25970916/6ae4b97c-d6b8-4b34-add8-96d562caf28d">
+
+***
+
 其中，Env中的sph对象记录着每一个资源的slotchain，相同的resource， 使用同样的chain
 <img width="800" alt="image" src="https://github.com/CharlesChen1991/Sentinel/assets/25970916/4e7af345-57fc-4dbd-b30e-d624d7434fff">
+
+***
+
+而Evn类还有一个类级别静态的初始化方法，我们以一个官方的dubbo的demo工程来看下具体初始化信息；
+
+<img width="1325" alt="image" src="https://github.com/CharlesChen1991/Sentinel/assets/25970916/95d91698-9546-48cf-a56c-be0a473079d8">
+
+
+***
+而至于具体要加载哪些类进行初始化，则是根据maven 依赖所添加的sentinel工程；会读取工程中metainf 信息进行类加载；比如说，假如依赖了transport 模块，那么以下类会被加载:
+<img width="1330" alt="image" src="https://github.com/CharlesChen1991/Sentinel/assets/25970916/6498318c-d0cd-4d42-9743-d80aa19d084d">
 
