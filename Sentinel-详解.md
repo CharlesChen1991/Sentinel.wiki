@@ -16,8 +16,23 @@ Sentinel 将 ProcessorSlot 作为 SPI 接口进行扩展（1.7.2 版本以前 Sl
  <img src="https://github.com/CharlesChen1991/Sentinel/assets/25970916/48048ed0-5af7-419a-a921-bfb438ae97af" width = "600"  alt="图片名称" align=center />  
 </div>
 这里我拿大家最耳熟能详的dubbo来举例逐码：
+
 <img width="966" alt="image" src="https://github.com/CharlesChen1991/Sentinel/assets/25970916/a16fdb5c-fc96-4c08-9191-8cd765bc8a86">
+
 一般来说，sentinel 会通过拦截器织入到我们工程中，这里我们重点看invoke的代码
+
 <img width="941" alt="image" src="https://github.com/CharlesChen1991/Sentinel/assets/25970916/f8fe4907-17d4-417b-8089-7cd123f206ab">
+
 可以看到，在dubbo中，具备interface 和 method 两种资源的划分
+
+<img width="893" alt="image" src="https://github.com/CharlesChen1991/Sentinel/assets/25970916/6ae4b97c-d6b8-4b34-add8-96d562caf28d">
+
+详细看到entry 方法；目前支撑到的资源分类有以下几种
+* COMMON
+* COMMON_WEB（web调用）
+* COMMON_RPC（rpc调用）
+* COMMON_API_GATEWAY（网关调用）
+* COMMON_DB_SQL（SQL调用）
+其中，Env中的sph对象记录着每一个资源的slotchain，相同的resource， 使用同样的chain
+<img width="800" alt="image" src="https://github.com/CharlesChen1991/Sentinel/assets/25970916/4e7af345-57fc-4dbd-b30e-d624d7434fff">
 
