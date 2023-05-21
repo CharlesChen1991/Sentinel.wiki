@@ -74,3 +74,6 @@ NodeSelectorSlot 负责收集资源的路径，并将这些资源的调用路径
 首先修改 资源/Node级别/Entry级别的计数
 <img width="1370" alt="image" src="https://github.com/CharlesChen1991/Sentinel/assets/25970916/77300d9f-35ee-4874-8be3-ced3f5946776">
 
+这个Slot会先执行后续的链路，然后再根据执行结果来最终更新metric；更新逻辑如下：
+<img width="973" alt="image" src="https://github.com/CharlesChen1991/Sentinel/assets/25970916/a77b3824-4c74-4271-9ac0-cf647f4a269d">
+
