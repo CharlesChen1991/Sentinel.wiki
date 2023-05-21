@@ -66,15 +66,21 @@ Sentinel 将 ProcessorSlot 作为 SPI 接口进行扩展（1.7.2 版本以前 Sl
 
 第一个Slot为NodeSelectorSlot 。
 NodeSelectorSlot 主要负责收集资源的路径，并将这些资源的调用路径，以树状结构存储起来，用于根据调用路径来限流降级；（注意：这里是绑定到一个上下文中的，也就是这里的调用都归属于同一个资源请求，所以才能构造出调用树）
+
 <img width="1506" alt="image" src="https://github.com/CharlesChen1991/Sentinel/assets/25970916/d2aed826-8ff5-4d9b-8a9c-dbe645677e17">
-举个例子；
+举个例子：
+
 <img width="761" alt="image" src="https://github.com/CharlesChen1991/Sentinel/assets/25970916/6a00f720-b5cb-4d10-9d5a-c1ef3bbfabe4">
+
 上述代码通过 ContextUtil.enter() 创建了一个名为 entrance1 的上下文，同时指定调用发起者为 appA；接着通过 SphU.entry()请求一个 token，如果该方法顺利执行没有抛 BlockException，表明 token 请求成功。
 以上代码将在内存中生成以下结构：
+
 <img width="764" alt="image" src="https://github.com/CharlesChen1991/Sentinel/assets/25970916/23ca590e-a692-4028-96a4-e33d5ff314aa">
 注意：每个 DefaultNode 由资源 ID 和输入名称来标识。换句话说，一个资源 ID 可以有多个不同入口的 DefaultNode。
+
 <img width="757" alt="image" src="https://github.com/CharlesChen1991/Sentinel/assets/25970916/148b2250-d75c-4728-a070-1c012d2643d4">
 以上代码将在内存中生成以下结构：
+
 <img width="763" alt="image" src="https://github.com/CharlesChen1991/Sentinel/assets/25970916/0ad27d90-39c8-423c-a715-bc3cc42d175a">
 
 
