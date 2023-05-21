@@ -64,6 +64,22 @@ Sentinel 将 ProcessorSlot 作为 SPI 接口进行扩展（1.7.2 版本以前 Sl
 
 ***
 
+我们再看到process slot的定义，具体的执行流程如下
+
+<img width="382" alt="image" src="https://github.com/CharlesChen1991/Sentinel/assets/25970916/c86fc669-051b-45a3-81d2-a3c8142aae97">
+
+<img width="564" alt="image" src="https://github.com/CharlesChen1991/Sentinel/assets/25970916/8522715f-f1a2-4a9a-938d-0cf86afd4989">
+
+1. 初始化first和end的slot，
+1. 开始执行entry
+1. 开始执行fireEntry并查询是否下一个slot，如果有则执行第2步
+1. 开始执行exit
+1. 开始执行fireExit并查询是否有下一个slot，如果有则执行第4步
+1. 结束
+
+***
+
+
 第一个Slot为NodeSelectorSlot 。
 NodeSelectorSlot 主要负责收集资源的路径，并将这些资源的调用路径，以树状结构存储起来，用于根据调用路径来限流降级；（注意：这里是绑定到一个上下文中的，也就是这里的调用都归属于同一个资源请求，所以才能构造出调用树）
 
@@ -92,8 +108,21 @@ NodeSelectorSlot 主要负责收集资源的路径，并将这些资源的调用
 
 第二个为StatisticNode，他是最为基础的统计节点，包含秒级和分钟级两个滑动窗口结构。
 首先修改 资源/Node级别/Entry级别的计数
+
 <img width="1370" alt="image" src="https://github.com/CharlesChen1991/Sentinel/assets/25970916/77300d9f-35ee-4874-8be3-ced3f5946776">
 
 这个Slot会先执行后续的链路，然后再根据执行结果来最终更新metric；更新逻辑如下：
+
 <img width="973" alt="image" src="https://github.com/CharlesChen1991/Sentinel/assets/25970916/a77b3824-4c74-4271-9ac0-cf647f4a269d">
+
+总而言之，StatisticSlot 是 Sentinel 的核心功能插槽之一，用于统计实时的调用数据。
+
+* clusterNode：资源唯一标识的 ClusterNode 的 runtime 统计
+* origin：根据来自不同调用者的统计信息
+* defaultnode: 根据上下文条目名称和资源 ID 的 runtime 统计
+* entry：入口的统计
+
+Sentinel 底层采用高性能的滑动窗口数据结构 LeapArray 来统计实时的秒级指标数据，可以很好地支撑写多于读的高并发场景。
+
+![image](https://github.com/CharlesChen1991/Sentinel/assets/25970916/118982ed-fdd9-4d32-8677-ba6c05cb3d6c)
 
