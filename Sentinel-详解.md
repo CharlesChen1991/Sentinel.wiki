@@ -26,6 +26,7 @@ Sentinel 将 ProcessorSlot 作为 SPI 接口进行扩展（1.7.2 版本以前 Sl
 可以看到，在dubbo中，具备interface 和 method 两种资源的划分
 
 ***
+
 详细看到entry 方法；目前支撑到的资源分类有以下几种
 * COMMON
 * COMMON_WEB（web调用）
@@ -45,16 +46,31 @@ Sentinel 将 ProcessorSlot 作为 SPI 接口进行扩展（1.7.2 版本以前 Sl
 
 <img width="1325" alt="image" src="https://github.com/CharlesChen1991/Sentinel/assets/25970916/95d91698-9546-48cf-a56c-be0a473079d8">
 
-
 ***
+
 而至于具体要加载哪些类进行初始化，则是根据maven 依赖所添加的sentinel工程；会读取工程中metainf 信息进行类加载；比如说，假如依赖了transport 模块，那么以下类会被加载:
 <img width="1330" alt="image" src="https://github.com/CharlesChen1991/Sentinel/assets/25970916/6498318c-d0cd-4d42-9743-d80aa19d084d">
 
 ***
+
+
 每次请求进入，最重要的信息为上下文以及处理链（如下）；上下文包括了入口节点信息（秒级/分钟级计数器），子节点列表等等；而处理链（slotchain）在第一次调用时会进行初始化
 <img width="1517" alt="image" src="https://github.com/CharlesChen1991/Sentinel/assets/25970916/343b7420-30ad-4642-9cc0-960a7628f94e">
 
 ***
+
 默认的slotchain初始化链路如下，是一个链表：
 <img width="1484" alt="image" src="https://github.com/CharlesChen1991/Sentinel/assets/25970916/8d60d164-055d-4a83-8464-d33ff460ac8b">
+
+***
+
+第一个Slot为NodeSelectorSlot 。
+NodeSelectorSlot 负责收集资源的路径，并将这些资源的调用路径，以树状结构存储起来，用于根据调用路径来限流降级；（注意：这里是绑定到一个上下文中的，也就是这里的调用都归属于同一个资源请求，所以才能构造出调用树）
+<img width="1506" alt="image" src="https://github.com/CharlesChen1991/Sentinel/assets/25970916/d2aed826-8ff5-4d9b-8a9c-dbe645677e17">
+
+***
+
+第二个为StatisticNode，他是最为基础的统计节点，包含秒级和分钟级两个滑动窗口结构。
+首先修改总量/Node级别/Entry级别的计数
+<img width="1370" alt="image" src="https://github.com/CharlesChen1991/Sentinel/assets/25970916/77300d9f-35ee-4874-8be3-ced3f5946776">
 
